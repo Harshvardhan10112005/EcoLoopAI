@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoLoop AI | E-Waste Marketplace</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/scanner.css">
+    <link rel="stylesheet" href="css/marketplace.css">
+    <link rel="stylesheet" href="css/tracking.css">
+    <link rel="stylesheet" href="css/admin.css">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <div class="logo">♻ EcoLoop<span>AI</span></div>
+
+        <nav>
+            <a href="#home" onclick="showSection('home')">Home</a>
+            <a href="#dashboard" onclick="showSection('dashboard')">Dashboard</a>
+            <a href="#scanner" onclick="showSection('scanner')">AI Scanner</a>
+            <a href="#marketplace" onclick="showSection('marketplace')">Marketplace</a>
+            <a href="#tracking" onclick="showSection('tracking')">Tracking</a>
+            <a href="#admin" onclick="showSection('admin')">Admin</a>
+        </nav>
+
+        <button class="nav-btn" onclick="showSection('dashboard')">
+            Get Started
+        </button>
+    </header>
+
+    <main>
+
+        <!-- HOME SECTION -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <span class="tag">AI POWERED CIRCULAR ECONOMY</span>
+
+                <h1>
+                    Turn Your E-Waste<br>
+                    Into <span>New Value.</span>
+                </h1>
+
+                <p>
+                    Smart e-waste identification, transparent tracking
+                    and intelligent recycling — all in one platform.
+                </p>
+
+                <button onclick="showSection('scanner')">
+                    Start Recycling →
+                </button>
+
+                <button class="secondary"
+                    onclick="showSection('marketplace')">
+                    Explore Marketplace
+                </button>
+            </div>
+
+            <div class="hero-visual">
+                <div class="eco-circle">♻</div>
+                <h2>Waste Less. Recover More.</h2>
+                <p>Building a sustainable digital future.</p>
+            </div>
+        </section>
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="page-section">
+            <h1>Business Dashboard</h1>
+            <p>Monitor your EcoLoop activities.</p>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>Total Devices</h3>
+                    <h2 id="totalDevices">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Transactions</h3>
+                    <h2 id="totalTransactions">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Revenue</h3>
+                    <h2 id="totalRevenue">₹0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending Pickups</h3>
+                    <h2 id="pendingPickups">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Estimated E-Waste Impact</h3>
+                    <h2 id="environmentalImpact">0 kg</h2>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SCANNER SECTION -->
+        <section id="scanner" class="page-section">
+            <h1>AI E-Waste Scanner</h1>
+            <p>Upload an electronic device image to get started.</p>
+
+            <div class="scanner-box">
+
+                <input type="file" id="deviceImage" accept="image/*">
+
+                <img id="imagePreview" alt="Device preview">
+
+                <label for="deviceCategory">Device Category</label>
+                <select id="deviceCategory">
+                    <option value="Smartphone">Smartphone</option>
+                    <option value="Laptop">Laptop</option>
+                    <option value="Battery">Battery</option>
+                    <option value="Charger">Charger</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="deviceCondition">Device Condition</label>
+                <select id="deviceCondition">
+                    <option value="Working">Working</option>
+                    <option value="Damaged">Damaged</option>
+                    <option value="Non-working">Non-working</option>
+                </select>
+
+                <button onclick="classifyDevice()">
+                    Analyze Device
+                </button>
+
+                <div id="scanResult"></div>
+
+            </div>
+        </section>
+
+        <!-- MARKETPLACE SECTION -->
+        <section id="marketplace" class="page-section">
+            <h1>Recycler Marketplace</h1>
+            <p>Connect with electronic waste recovery partners.</p>
+
+            <div id="recyclerList" class="recycler-grid"></div>
+        </section>
+
+        <!-- TRACKING SECTION -->
+        <section id="tracking" class="page-section">
+            <h1>Device Tracking</h1>
+            <p>Track your registered e-waste.</p>
+
+            <input
+                type="text"
+                id="trackingInput"
+                placeholder="Enter Tracking ID"
+            >
+
+            <button onclick="trackDevice()">
+                Track Device
+            </button>
+
+            <div id="trackingResult"></div>
+        </section>
+
+        <!-- ADMIN SECTION -->
+        <section id="admin" class="page-section">
+            <h1>Admin Business Panel</h1>
+            <p>Monitor transactions and recycling activity.</p>
+
+            <div id="adminTransactions"></div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>♻ EcoLoop AI</h2>
+        <p>Turning e-waste into a circular resource.</p>
+        <p>© 2026 EcoLoop AI | GLAdiators</p>
+    </footer>
+
+    <!-- JAVASCRIPT FILES: KEEP THIS ORDER -->
+
+    <script src="js/data.js"></script>
+
+    <!-- Utilities -->
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/utils/calculations.js"></script>
+
+    <!-- QR Generator must load before Scanner -->
+    <script src="js/modules/qr-generator.js"></script>
+
+    <!-- Core Modules -->
+    <script src="js/modules/scanner.js"></script>
+    <script src="js/modules/marketplace.js"></script>
+    <script src="js/modules/tracking.js"></script>
+    <script src="js/modules/transactions.js"></script>
+    <script src="js/modules/admin.js"></script>
+    <script src="js/modules/dashboard.js"></script>
+
+    <!-- Main App: Always load last -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>

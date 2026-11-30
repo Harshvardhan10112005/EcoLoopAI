@@ -1,0 +1,43 @@
+
+.qr-section {
+    margin-top: 25px;
+    padding: 22px;
+    background: #f0faf4;
+    border: 1px solid #d4eddd;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.qr-section h3 {
+    color: #087b4c;
+    margin-bottom: 8px;
+}
+
+.qr-section p {
+    color: #62736a;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+#deviceQR {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+#deviceQR img,
+#deviceQR canvas {
+    max-width: 100%;
+    padding: 8px;
+    background: white;
+    border-radius: 10px;
+}
+
+#deviceQR button {
+    background: #087b4c;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+}

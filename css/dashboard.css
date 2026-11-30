@@ -1,0 +1,166 @@
+
+/* ========================================
+   EcoLoop AI - Dashboard Styling
+======================================== */
+
+#dashboard {
+    background: #f7faf8;
+}
+
+#dashboard > h1 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #10251d;
+    margin-bottom: 8px;
+}
+
+#dashboard > p {
+    color: #829188;
+    margin-bottom: 35px;
+}
+
+/* Dashboard Statistics */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    position: relative;
+    background: #ffffff;
+    padding: 26px;
+    border-radius: 18px;
+    border: 1px solid #e5eee8;
+    box-shadow: 0 8px 25px rgba(16, 60, 39, 0.05);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(16, 60, 39, 0.10);
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 5px;
+    height: 100%;
+    background: #16a36a;
+    border-radius: 0 18px 18px 0;
+}
+
+.stat-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #829188;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #087b4c;
+    margin-top: 15px;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Dashboard Additional Content */
+
+.dashboard-panel {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #e5eee8;
+    box-shadow: 0 8px 25px rgba(16, 60, 39, 0.05);
+    margin-top: 25px;
+}
+
+.dashboard-panel h2 {
+    font-size: 21px;
+    margin-bottom: 18px;
+    color: #10251d;
+}
+
+.dashboard-panel p {
+    color: #62736a;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+/* Environmental Impact */
+
+.impact-card {
+    background: linear-gradient(120deg, #087b4c, #20bd7a);
+    color: white;
+    padding: 28px;
+    border-radius: 18px;
+    margin-top: 25px;
+    box-shadow: 0 12px 30px rgba(8, 123, 76, 0.15);
+}
+
+.impact-card h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.impact-card p {
+    color: #e0f7e9;
+    font-size: 14px;
+}
+
+/* Recent Activity */
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.activity-item {
+    padding: 15px;
+    border-radius: 12px;
+    background: #f7faf8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.activity-item strong {
+    color: #10251d;
+    font-size: 14px;
+}
+
+.activity-item span {
+    color: #829188;
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 22px;
+    }
+
+    .stat-card h2 {
+        font-size: 27px;
+    }
+}
